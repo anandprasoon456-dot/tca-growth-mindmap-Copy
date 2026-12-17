@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TCA Growth Strategy | Interactive Mind Map</title>
+<style>
+:root{--bg:#f7f9fc;--panel:#fff;--ink:#182338;--muted:#667085;--line:#dce3ed;--shadow:0 8px 28px rgba(27,42,68,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{padding:22px 26px 16px;background:#17365d;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+h1{font-size:clamp(20px,3vw,29px);margin:0 0 4px}header p{margin:0;color:#d8e5f5;font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{border:1px solid #d4dce8;background:#fff;color:#23324b;border-radius:9px;padding:9px 12px;font-weight:600;font-size:12px;cursor:pointer}
+button:hover{background:#edf3fa}header button{border-color:#67809f;background:#25466e;color:white}header button:hover{background:#315780}
+main{padding:18px 22px 30px;max-width:1800px;margin:auto}
+.legend{display:flex;gap:15px;flex-wrap:wrap;margin:0 0 12px;color:var(--muted);font-size:12px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.hint{color:var(--muted);font-size:12px;margin:0 0 12px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:stretch}
+.viewport{height:min(76vh,850px);min-height:500px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);position:relative}
+svg{display:block;max-width:none}
+.node{cursor:pointer}.node rect{stroke-width:1.35}.node text{font:12px Arial,sans-serif;fill:#172033;pointer-events:none}.node .mark{font-size:11px;font-weight:bold;fill:white}
+.edge{fill:none;stroke-width:2;opacity:.65}.node:focus{outline:none}.node:focus rect{stroke:#111827;stroke-width:3}
+.details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:var(--shadow);min-height:260px}
+.details h2{font-size:18px;margin:0 0 8px}.details .sub{color:var(--muted);font-size:12px;margin-bottom:14px}
+.details ul{padding-left:19px;margin:8px 0}.details li{margin:7px 0;font-size:13px}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#eef3f8;color:#44546a;font-size:11px;margin:2px}
+.status{font-size:12px;color:var(--muted);margin-top:10px}
+@media(max-width:950px){.workspace{grid-template-columns:1fr}.details{min-height:180px}.viewport{height:65vh;min-height:420px}}
+@media(max-width:600px){header{padding:18px}main{padding:12px}.viewport{min-height:380px;height:60vh}.actions button{padding:8px}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>TCA Growth Strategy</h1><p>Interactive content strategy mind map · Awareness to Advocacy</p></div>
+ <div class="actions">
+  <button id="expand">Expand all</button><button id="collapse">Collapse all</button>
+  <button id="zoomout">− Zoom</button><button id="zoomin">+ Zoom</button><button id="reset">Reset view</button>
+ </div>
+</header>
+<main>
+ <div class="legend">
+  <span><i class="dot" style="background:#39965c"></i>Awareness</span>
+  <span><i class="dot" style="background:#e78348"></i>Consideration</span>
+  <span><i class="dot" style="background:#e5bb36"></i>Conversion</span>
+  <span><i class="dot" style="background:#9874d4"></i>Retention</span>
+  <span><i class="dot" style="background:#d96b9e"></i>Advocacy</span>
+ </div>
+ <p class="hint">Click any node with + to expand its branches. Click it again to collapse. Select a node to view its details in the panel. Scroll horizontally and vertically to explore the map.</p>
+ <div class="workspace">
+  <div class="viewport" id="viewport"><svg id="map" role="img" aria-label="Interactive TCA growth strategy mind map"></svg></div>
+  <aside class="details" id="details"><h2>TCA Growth Strategy</h2><div class="sub">Central mind map</div><p>Select any node on the map to see its strategy details here.</p><div class="status" id="status">Main strategy is open.</div></aside>
+ </div>
+</main>
+<script>
+const make=(id,label,children=[],description='')=>({id,label,children,description});
+const data=make('root','TCA Growth Strategy',[
+make('aw','Awareness',[
+make('emotion','Emotional Positioning',[
+make('freedom','Freedom',[
+make('freedomstory','Story: reclaim weekends and personal time'),make('freedomcontent','Reels: hobbies, family time and lifestyle'),make('freedommessage','Message: Get your weekends back')]),
+make('happiness','Happiness',[
+make('happystory','Story: family moments in a clean home'),make('happycontent','Reels: hosting, children and transformations'),make('happymessage','Message: More time for moments that matter')]),
+make('peace','Peace of Mind',[
+make('peacestory','Story: returning to a clean, comfortable home'),make('peacecontent','Professional cleaning and trust videos'),make('peacemessage','Message: Come home to peace of mind')])]),
+make('meta','Meta Ads',[
+make('metaformats','Ad Formats',[
+make('reels','Reels and short lifestyle videos'),make('carousel','Carousel transformation ads'),make('beforeafter','Before-and-after creatives'),make('ugcmeta','Customer UGC videos'),make('localvideo','Local awareness and video-view creatives'),make('problemsol','Problem-solution storytelling')]),
+make('metastructure','Campaign Structure',[
+make('m1','Campaign: Awareness / Reach'),make('m2','Campaign: Video Views'),make('m3','Campaign: Creative Testing'),make('m4','Ad sets: ZIP codes and audience segments'),make('m5','Multiple creative angles per ad set')]),
+make('metaaudience','Audience',[
+make('homeowners','Homeowners in service areas'),make('families','Families and working professionals'),make('localbroad','Broad local audiences'),make('interests','Relevant interests for testing'),make('retarget','Video viewers and social engagers'),make('zip','Target serviceable ZIP codes')]),
+make('metatracking','Tracking & KPIs',[
+make('reach','Reach and impressions'),make('frequency','Frequency'),make('cpm','CPM'),make('views','Video views and ThruPlays'),make('retention','Video retention and completion'),make('engagement','Engagement, shares and profile visits')]),
+make('metabudget','Budget & Duration',[
+make('duration','Initial test: 10–15 days'),make('dailybudget','Planning assumption: $30–$60/day'),make('totalbudget','Test investment: $300–$900'),make('scale','Scale after reviewing performance')])]),
+make('google','Google Ads',[
+make('youtube','YouTube Strategy',[
+make('ugc','UGC development',[
+make('identify','Identify satisfied and repeat customers'),make('request','Request voluntary customer videos'),make('guide','Provide simple video recording guides'),make('incentive','Optional disclosed incentives; no positive-review requirement'),make('consent','Obtain written advertising consent'),make('library','Build monthly UGC video library')]),
+make('ytformats','Video Content Formats',[
+make('shorts','YouTube Shorts'),make('storiesyt','Customer experience stories'),make('transform','Before-and-after transformations'),make('lifestyle','Lifestyle and emotional storytelling'),make('interviews','Customer interview videos')]),
+make('ytads','YouTube Ad Formats',[
+make('instream','Skippable in-stream'),make('shortads','Shorts ads'),make('infeed','In-feed video ads'),make('testimonialsads','Customer testimonial ads')]),
+make('ytcampaign','YouTube Campaign Structure',[
+make('ytawareness','Awareness campaign'),make('ytviews','Video views campaign'),make('ytcreative','UGC creative testing'),make('ytremarket','Video viewer remarketing')]),
+make('ytmeasure','YouTube Tracking',[
+make('ytimpressions','Impressions and reach'),make('ytviewsmetric','Views and view rate'),make('cpv','CPV and CPM'),make('ytcomplete','Video completion and retention')])]),
+make('searchads','Google Search Ads',[
+make('research','Market & Search Research',[
+make('keywordresearch','Local cleaning keyword research'),make('intent','High-intent and problem-based search terms'),make('competitors','Competitor search and positioning research'),make('clusters','Service and location keyword clusters'),make('trends','Search demand and trend monitoring')]),
+make('searchcampaign','Campaign Structure',[
+make('brand','Brand search campaign'),make('nonbrand','Non-brand search campaign'),make('service','Service-specific campaigns'),make('location','Location-based campaigns'),make('landing','Relevant landing pages')]),
+make('searchoptimise','Optimization',[
+make('terms','Search terms review'),make('negative','Negative keyword management'),make('copy','Ad copy and asset testing'),make('share','Search Impression Share monitoring'),make('landingtest','Landing page optimization')]),
+make('searchtracking','Search KPIs',[
+make('impressions','Impressions and clicks'),make('ctr','CTR and CPC'),make('searchshare','Search Impression Share'),make('conversions','Leads and conversions'),make('qualified','Qualified lead quality')])]),
+make('othergoogle','Other Google Inventory',[
+make('display','Display campaigns and remarketing'),make('demandgen','Demand Gen: YouTube, Discover and Gmail'),make('pmax','Performance Max: cross-channel conversion'),make('remarketing','Website visitor remarketing'),make('crossmeasure','Cross-channel conversion measurement')])]),
+make('organic','Organic Social Media',[
+make('organicformats','Content Formats',[
+make('organicreels','Reels: transformations and lifestyle'),make('organicugc','Customer UGC'),make('organiccarousel','Carousel: checklists and tips'),make('stories','Stories: polls, Q&A and BTS'),make('educational','Educational cleaning content')]),
+make('cadence','Publishing Cadence',[
+make('posts','3–5 feed posts / reels per week (initial target)'),make('daily','Regular stories and community activity'),make('repurpose','Repurpose YouTube Shorts'),make('calendar','Monthly content calendar')]),
+make('organicmeasure','Measurement',[
+make('organicreach','Reach and engagement'),make('saves','Shares and saves'),make('profile','Profile visits'),make('organictraffic','Website traffic')])]),
+make('offline','Offline Marketing',[
+make('door','Door hangers in target neighborhoods'),make('events','Local events and sponsorships'),make('refcards','Customer referral cards'),make('partners','Local business partnerships'),make('vehicles','Branded vehicles and uniforms'),make('mail','Direct mail and local offers'),make('qr','QR codes and dedicated landing pages'),make('offtrack','Track QR scans, calls and bookings')]),
+make('email','Email Marketing',[
+make('newsletter','Educational newsletters'),make('seasonal','Seasonal cleaning campaigns'),make('tips','Home care and cleaning tips'),make('lifestyleemail','Lifestyle-led content'),make('videoemail','Transformation and UGC videos'),make('optin','Opt-in subscriber growth'),make('emailmeasure','Delivery, clicks and assisted bookings')]),
+make('awmeasure','Awareness Measurement',[
+make('awreach','Reach and impressions'),make('awfreq','Frequency and CPM'),make('awvideo','Video views and retention'),make('awengage','Engagement and shares'),make('awweb','Website and direct traffic'),make('awbrand','Branded search growth'),make('awlocal','Local audience penetration')])
+]),
+make('co','Consideration',[
+make('seo','SEO Strategy',[
+make('localseo','Local SEO',[
+make('gbp','Google Business Profile optimization'),make('nap','Consistent NAP information'),make('locations','Service-area and location pages'),make('citations','Local citations and directories'),make('localkw','Local keyword optimization')]),
+make('sitecontent','Website Content',[
+make('servicepages','Residential cleaning service pages'),make('deeppages','Deep and recurring cleaning pages'),make('faq','FAQs and pricing information'),make('guides','Cleaning guides and checklists')]),
+make('intentcontent','Search Intent Content',[
+make('howoften','How often should you clean your home?'),make('included','What is included in professional cleaning?'),make('versus','Professional cleaning vs DIY'),make('prepare','How to prepare for a cleaning service'),make('choose','What to look for in a cleaning company')]),
+make('authority','Authority Building',[
+make('pr','Local PR and community features'),make('backlinks','Relevant backlinks'),make('partnersseo','Local partnerships and resources'),make('expert','Expert-led cleaning information')]),
+make('aivisibility','AI Visibility',[
+make('structured','Clear structured service information'),make('answers','Helpful FAQs with direct answers'),make('consistent','Consistent business information'),make('mentions','Relevant authoritative mentions')]),
+make('seomeasure','SEO Measurement',[
+make('organicclicks','Organic clicks and impressions'),make('rankings','Non-brand keyword visibility'),make('localvisibility','Local search visibility'),make('organicleads','Organic leads and conversions'),make('indexed','Indexed pages')])]),
+make('reviews','Review Strategy',[
+make('reviewplatforms','Review Platforms',[
+make('googleprofile','Google Business Profile'),make('facebookreviews','Facebook recommendations'),make('yelp','Yelp where relevant'),make('nextdoor','Nextdoor and local platforms'),make('directories','Relevant home-service directories')]),
+make('reviewgeneration','Review Generation',[
+make('postemail','Post-service email requests'),make('postsms','SMS review invitations'),make('qrreview','QR code thank-you cards'),make('repeatrequest','Follow-up with repeat customers'),make('simple','Make reviewing easy')]),
+make('reviewthemes','Review Content Themes',[
+make('quality','Quality of cleaning'),make('professional','Professionalism and reliability'),make('trust','Trust and comfort'),make('communication','Communication and punctuality'),make('consistency','Consistency of service')]),
+make('reviewmanagement','Review Management',[
+make('positive','Respond to positive reviews'),make('negative','Professionally address negative feedback'),make('insights','Identify recurring concerns'),make('improve','Use feedback to improve operations')]),
+make('reviewmeasure','Review Measurement',[
+make('volume','Review volume and recency'),make('rating','Average rating'),make('response','Response rate'),make('reviewleads','Review-driven leads')])]),
+make('testimonials','Testimonial Video Strategy',[
+make('testimonialformats','Video Formats',[
+make('interview','Customer experience interviews'),make('reaction','Before-and-after reactions'),make('family','Family lifestyle stories'),make('professionalstory','Busy professional stories'),make('longterm','Long-term customer stories'),make('vertical','Short vertical testimonials')]),
+make('storystructure','Storytelling Structure',[
+make('problem','Customer original problem'),make('need','Why professional cleaning was needed'),make('choice','Why they selected TCA'),make('experience','Actual service experience'),make('change','How daily life changed'),make('recommendation','Genuine customer recommendation')]),
+make('distribution','Distribution',[
+make('website','Website testimonial page'),make('youtubevideo','YouTube and Shorts'),make('socialvideo','Instagram and Facebook'),make('paidvideo','Meta and YouTube advertising'),make('landingvideo','Relevant landing pages')]),
+make('testimonialmeasure','Measurement',[
+make('completion','Video completion'),make('videoengagement','Video engagement'),make('pageinteraction','Landing-page interaction'),make('assisted','Assisted conversions')])]),
+make('cochannels','Consideration Channels',[
+make('googleorganic','Google Search and organic results'),make('gbpchannel','Google Business Profile'),make('websitechannel','Website service and location pages'),make('ytchannel','YouTube customer stories'),make('chatgpt','ChatGPT and AI discovery platforms'),make('metaretarget','Meta retargeting and engagement'),make('reviewchannel','Review platforms and directories')]),
+make('comeasure','Consideration Measurement',[
+make('organictraffic','Organic traffic'),make('keywordvisibility','Keyword visibility'),make('gbpinteractions','Google Business Profile interactions'),make('reviewquality','Review volume and quality'),make('testengagement','Testimonial engagement'),make('returnvisitors','Returning website visitors'),make('assistedconv','Assisted conversions')])
+]),
+make('cv','Conversion',[
+make('leads','Lead Generation',[make('googleleads','Google Ads'),make('metaleads','Meta Ads'),make('websiteleads','Website and landing pages')]),
+make('sales','Sales Process',[make('crm','CRM'),make('calltracking','Call tracking'),make('followups','Lead follow-ups')]),
+make('cvmeasure','Measurement',[make('qualifiedleads','Qualified leads'),make('bookingrate','Booking rate'),make('cpbooking','Cost per booking')])]),
+make('re','Retention',[
+make('experience','Customer Experience'),make('plans','Recurring Plans'),make('automation','Email Automation'),make('sms','SMS'),
+make('remeasure','Measurement',[make('repeat','Repeat bookings'),make('clv','Customer lifetime value'),make('churn','Churn')])]),
+make('ad','Advocacy',[
+make('referrals','Referrals'),make('advreviews','Reviews'),make('advtestimonials','Testimonials'),make('community','Community'),
+make('admeasure','Measurement',[make('refleads','Referral leads'),make('revenue','Referred revenue')])])
+]);
+const colors=['#39965c','#e78348','#d6ae27','#9874d4','#d96b9e'],fills=['#ddf1e3','#fce8da','#fff3c6','#ede4fc','#f9e1ed'];
+const expanded=new Set(['root']);let zoom=1,selected='root';
+const svg=document.getElementById('map'),viewport=document.getElementById('viewport'),details=document.getElementById('details');
+function find(n,id){if(n.id===id)return n;for(const c of n.children){const x=find(c,id);if(x)return x}return null}
+function render(){
+ let positions=[],edges=[],leaf=0,maxDepth=0;
+ function place(n,d,s){maxDepth=Math.max(maxDepth,d);let kids=expanded.has(n.id)?n.children:[];let y;if(kids.length){let ys=kids.map(c=>place(c,d+1,d===0?data.children.indexOf(c):s));y=ys.reduce((a,b)=>a+b,0)/ys.length}else y=65+leaf++*62;positions.push({n,d,s,y});return y}
+ place(data,0,-1);const W=Math.max(1050,(maxDepth+1)*255+80),H=Math.max(430,leaf*62+100),map=new Map(positions.map(p=>[p.n.id,p]));
+ function link(n,s){if(!expanded.has(n.id))return;for(const c of n.children){let cs=n.id==='root'?n.children.indexOf(c):s,a=map.get(n.id),b=map.get(c.id),col=colors[cs]||'#397cb7';edges.push(`<path class="edge" stroke="${col}" d="M ${a.d*255+205} ${a.y} C ${a.d*255+245} ${a.y}, ${b.d*255-35} ${b.y}, ${b.d*255+20} ${b.y}"/>`);link(c,cs)}}
+ link(data,-1);let out=edges.join('');
+ for(const p of positions){let x=p.d*255+20,y=p.y-17,co=p.d===0?{c:'#397cb7',f:'#dceafa'}:{c:colors[p.s],f:fills[p.s]},has=p.n.children.length>0,open=expanded.has(p.n.id),label=p.n.label.length>31?p.n.label.slice(0,29)+'…':p.n.label;
+ out+=`<g class="node" data-id="${p.n.id}" tabindex="0" role="button" aria-label="${p.n.label}">
+ <rect x="${x}" y="${y}" width="185" height="34" rx="7" fill="${co.f}" stroke="${co.c}"/>
+ <text x="${x+9}" y="${y+21}">${label.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</text>
+ ${has?`<circle cx="${x+171}" cy="${y+17}" r="8" fill="${co.c}"/><text class="mark" x="${x+171}" y="${y+21}" text-anchor="middle">${open?'−':'+'}</text>`:''}
+ </g>`}
+ svg.setAttribute('width',W*zoom);svg.setAttribute('height',H*zoom);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=out;
+ svg.querySelectorAll('.node').forEach(el=>{const act=()=>{let n=find(data,el.dataset.id);selected=n.id;if(n.children.length){expanded.has(n.id)?expanded.delete(n.id):expanded.add(n.id)}render();showDetails(n)};el.addEventListener('click',act);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}})});
+}
+function showDetails(n){let path=[];function walk(x,p){if(x.id===n.id){path=p.concat(x.label);return true}for(const c of x.children)if(walk(c,p.concat(x.label)))return true;return false}walk(data,[]);
+ details.innerHTML=`<h2>${escapeHTML(n.label)}</h2><div class="sub">${path.map(escapeHTML).join(' / ')}</div>${n.description?`<p>${escapeHTML(n.description)}</p>`:''}${n.children.length?`<p><b>${n.children.length} sub-branches</b></p><p class="sub">Click the node on the map to ${expanded.has(n.id)?'collapse':'expand'} its branches.</p>`:'<p class="sub">This is an individual strategy item in the mind map.</p>'}<div>${path.slice(1).map(x=>`<span class="tag">${escapeHTML(x)}</span>`).join('')}</div>`;
+ document.getElementById('status').textContent='Selected: '+n.label;
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('expand').onclick=()=>{function all(n){expanded.add(n.id);n.children.forEach(all)}all(data);render()};
+document.getElementById('collapse').onclick=()=>{expanded.clear();expanded.add('root');render();viewport.scrollTo(0,0)};
+document.getElementById('zoomin').onclick=()=>{zoom=Math.min(1.6,zoom*1.15);render()};
+document.getElementById('zoomout').onclick=()=>{zoom=Math.max(.4,zoom/1.15);render()};
+document.getElementById('reset').onclick=()=>{zoom=1;expanded.clear();expanded.add('root');render();viewport.scrollTo({left:0,top:0,behavior:'smooth'});showDetails(data)};
+render();
+</script>
+</body>
+</html>
