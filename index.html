@@ -1,195 +1,882 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TCA Growth Strategy | Interactive Mind Map</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCA Growth Strategy | Mind Map</title>
+
 <style>
-:root{--bg:#f7f9fc;--panel:#fff;--ink:#182338;--muted:#667085;--line:#dce3ed;--shadow:0 8px 28px rgba(27,42,68,.08)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-header{padding:22px 26px 16px;background:#17365d;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-h1{font-size:clamp(20px,3vw,29px);margin:0 0 4px}header p{margin:0;color:#d8e5f5;font-size:13px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-button{border:1px solid #d4dce8;background:#fff;color:#23324b;border-radius:9px;padding:9px 12px;font-weight:600;font-size:12px;cursor:pointer}
-button:hover{background:#edf3fa}header button{border-color:#67809f;background:#25466e;color:white}header button:hover{background:#315780}
-main{padding:18px 22px 30px;max-width:1800px;margin:auto}
-.legend{display:flex;gap:15px;flex-wrap:wrap;margin:0 0 12px;color:var(--muted);font-size:12px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
-.hint{color:var(--muted);font-size:12px;margin:0 0 12px}
-.workspace{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:stretch}
-.viewport{height:min(76vh,850px);min-height:500px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);position:relative}
-svg{display:block;max-width:none}
-.node{cursor:pointer}.node rect{stroke-width:1.35}.node text{font:12px Arial,sans-serif;fill:#172033;pointer-events:none}.node .mark{font-size:11px;font-weight:bold;fill:white}
-.edge{fill:none;stroke-width:2;opacity:.65}.node:focus{outline:none}.node:focus rect{stroke:#111827;stroke-width:3}
-.details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:var(--shadow);min-height:260px}
-.details h2{font-size:18px;margin:0 0 8px}.details .sub{color:var(--muted);font-size:12px;margin-bottom:14px}
-.details ul{padding-left:19px;margin:8px 0}.details li{margin:7px 0;font-size:13px}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#eef3f8;color:#44546a;font-size:11px;margin:2px}
-.status{font-size:12px;color:var(--muted);margin-top:10px}
-@media(max-width:950px){.workspace{grid-template-columns:1fr}.details{min-height:180px}.viewport{height:65vh;min-height:420px}}
-@media(max-width:600px){header{padding:18px}main{padding:12px}.viewport{min-height:380px;height:60vh}.actions button{padding:8px}}
+:root {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --text: #202b3c;
+  --muted: #748096;
+  --line: #cbd4e1;
+  --blue: #397cb7;
+  --shadow: 0 5px 20px rgba(31, 48, 75, .08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 26px;
+  background: #fff;
+  border-bottom: 1px solid #e7ebf1;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.brand p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.actions {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  border: 1px solid #dce2eb;
+  border-radius: 9px;
+  padding: 9px 13px;
+  background: white;
+  cursor: pointer;
+  color: #344156;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+button:hover { background: #f0f4f9; }
+
+.primary {
+  background: #253f60;
+  border-color: #253f60;
+  color: white;
+}
+
+.primary:hover { background: #1b304b; }
+
+#search {
+  width: 190px;
+  border: 1px solid #dce2eb;
+  border-radius: 9px;
+  padding: 10px 12px;
+  outline: none;
+  font-size: 12px;
+}
+
+#status {
+  padding: 9px 26px;
+  font-size: 11px;
+  color: var(--muted);
+  background: #fafbfd;
+  border-bottom: 1px solid #e9edf3;
+}
+
+#status.error { color: #bd3d3d; }
+
+.workspace {
+  padding: 30px 24px 70px;
+  overflow: auto;
+  min-height: calc(100vh - 110px);
+}
+
+.map-toolbar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.map-viewport {
+  min-width: max-content;
+  display: flex;
+  justify-content: center;
+  transform-origin: top center;
+  transition: transform .2s ease;
+}
+
+.tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 30px 50px;
+}
+
+.tree ul {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  padding: 32px 0 0;
+  margin: 0;
+}
+
+.tree li {
+  list-style: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 12px;
+}
+
+.tree li::before,
+.tree li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 32px;
+  border-top: 1.5px solid var(--line);
+}
+
+.tree li::before {
+  right: 50%;
+}
+
+.tree li::after {
+  left: 50%;
+  border-left: 1.5px solid var(--line);
+}
+
+.tree li:only-child::before,
+.tree li:only-child::after {
+  display: none;
+}
+
+.tree li:first-child::before,
+.tree li:last-child::after {
+  border: 0;
+}
+
+.tree li:last-child::before {
+  border-right: 1.5px solid var(--line);
+  border-radius: 0 8px 0 0;
+}
+
+.tree li:first-child::after {
+  border-radius: 8px 0 0 0;
+}
+
+.tree ul ul::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 32px;
+  border-left: 1.5px solid var(--line);
+}
+
+.tree > ul {
+  padding-top: 0;
+}
+
+.tree > ul > li::before,
+.tree > ul > li::after {
+  display: none;
+}
+
+.node {
+  width: 205px;
+  min-height: 78px;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid var(--node-color, #397cb7);
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  position: relative;
+  transition: .18s ease;
+}
+
+.node:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 24px rgba(31,48,75,.13);
+}
+
+.node.selected {
+  outline: 2px solid var(--node-color, #397cb7);
+  outline-offset: 2px;
+}
+
+.node-name {
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.node-type {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 7px;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+}
+
+.node-description {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #66748a;
+  margin-top: 7px;
+}
+
+.locked {
+  font-size: 10px;
+  color: #a16a1d;
+  margin-top: 7px;
+}
+
+.branch-toggle {
+  position: absolute;
+  bottom: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #d6deea;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.node.has-children { margin-bottom: 2px; }
+
+.empty {
+  padding: 40px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hidden { display: none !important; }
+
+/* DETAILS PANEL */
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(21, 32, 49, .32);
+  z-index: 20;
+  display: none;
+}
+
+.drawer-backdrop.open { display: block; }
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: -480px;
+  width: min(440px, 94vw);
+  height: 100vh;
+  background: white;
+  z-index: 21;
+  padding: 25px;
+  overflow-y: auto;
+  box-shadow: -10px 0 35px rgba(0,0,0,.1);
+  transition: right .25s ease;
+}
+
+.drawer.open { right: 0; }
+
+.drawer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.drawer h2 {
+  font-size: 21px;
+  margin: 18px 0 8px;
+}
+
+.drawer h3 {
+  font-size: 12px;
+  color: #52627a;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+  margin: 24px 0 9px;
+}
+
+.drawer p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #536176;
+  white-space: pre-wrap;
+}
+
+.detail-card {
+  background: #f7f9fc;
+  border: 1px solid #e8edf4;
+  padding: 13px;
+  border-radius: 10px;
+  margin: 9px 0;
+}
+
+.detail-card strong {
+  display: block;
+  font-size: 11px;
+  color: #53647c;
+  margin-bottom: 7px;
+}
+
+.detail-card p {
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  #search { width: 150px; }
+
+  .workspace { padding: 20px 12px; }
+
+  .tree { padding-left: 12px; padding-right: 12px; }
+}
 </style>
 </head>
+
 <body>
+
 <header>
- <div><h1>TCA Growth Strategy</h1><p>Interactive content strategy mind map · Awareness to Advocacy</p></div>
- <div class="actions">
-  <button id="expand">Expand all</button><button id="collapse">Collapse all</button>
-  <button id="zoomout">− Zoom</button><button id="zoomin">+ Zoom</button><button id="reset">Reset view</button>
- </div>
+  <div class="brand">
+    <h1>TCA Growth Strategy</h1>
+    <p>Interactive strategy mind map</p>
+  </div>
+
+  <div class="actions">
+    <input id="search" placeholder="Search nodes..." />
+    <button onclick="syncNow()" class="primary" id="syncButton">
+      ↻ Sync Now
+    </button>
+  </div>
 </header>
-<main>
- <div class="legend">
-  <span><i class="dot" style="background:#39965c"></i>Awareness</span>
-  <span><i class="dot" style="background:#e78348"></i>Consideration</span>
-  <span><i class="dot" style="background:#e5bb36"></i>Conversion</span>
-  <span><i class="dot" style="background:#9874d4"></i>Retention</span>
-  <span><i class="dot" style="background:#d96b9e"></i>Advocacy</span>
- </div>
- <p class="hint">Click any node with + to expand its branches. Click it again to collapse. Select a node to view its details in the panel. Scroll horizontally and vertically to explore the map.</p>
- <div class="workspace">
-  <div class="viewport" id="viewport"><svg id="map" role="img" aria-label="Interactive TCA growth strategy mind map"></svg></div>
-  <aside class="details" id="details"><h2>TCA Growth Strategy</h2><div class="sub">Central mind map</div><p>Select any node on the map to see its strategy details here.</p><div class="status" id="status">Main strategy is open.</div></aside>
- </div>
+
+<div id="status">Connecting to Google Sheets...</div>
+
+<main class="workspace">
+  <div class="map-toolbar">
+    <button onclick="zoomOut()">−</button>
+    <button onclick="resetZoom()">Fit / Reset</button>
+    <button onclick="zoomIn()">+</button>
+    <button onclick="expandAll()">Expand All</button>
+    <button onclick="collapseAll()">Collapse All</button>
+  </div>
+
+  <div id="mapViewport" class="map-viewport">
+    <div id="map" class="tree">
+      <div class="empty">Loading strategy...</div>
+    </div>
+  </div>
 </main>
+
+<div id="backdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+
+<aside id="drawer" class="drawer">
+  <div class="drawer-top">
+    <span style="font-size:11px;color:#7b8798">NODE DETAILS</span>
+    <button onclick="closeDrawer()">✕ Close</button>
+  </div>
+  <div id="drawerContent"></div>
+</aside>
+
 <script>
-const make=(id,label,children=[],description='')=>({id,label,children,description});
-const data=make('root','TCA Growth Strategy',[
-make('aw','Awareness',[
-make('emotion','Emotional Positioning',[
-make('freedom','Freedom',[
-make('freedomstory','Story: reclaim weekends and personal time'),make('freedomcontent','Reels: hobbies, family time and lifestyle'),make('freedommessage','Message: Get your weekends back')]),
-make('happiness','Happiness',[
-make('happystory','Story: family moments in a clean home'),make('happycontent','Reels: hosting, children and transformations'),make('happymessage','Message: More time for moments that matter')]),
-make('peace','Peace of Mind',[
-make('peacestory','Story: returning to a clean, comfortable home'),make('peacecontent','Professional cleaning and trust videos'),make('peacemessage','Message: Come home to peace of mind')])]),
-make('meta','Meta Ads',[
-make('metaformats','Ad Formats',[
-make('reels','Reels and short lifestyle videos'),make('carousel','Carousel transformation ads'),make('beforeafter','Before-and-after creatives'),make('ugcmeta','Customer UGC videos'),make('localvideo','Local awareness and video-view creatives'),make('problemsol','Problem-solution storytelling')]),
-make('metastructure','Campaign Structure',[
-make('m1','Campaign: Awareness / Reach'),make('m2','Campaign: Video Views'),make('m3','Campaign: Creative Testing'),make('m4','Ad sets: ZIP codes and audience segments'),make('m5','Multiple creative angles per ad set')]),
-make('metaaudience','Audience',[
-make('homeowners','Homeowners in service areas'),make('families','Families and working professionals'),make('localbroad','Broad local audiences'),make('interests','Relevant interests for testing'),make('retarget','Video viewers and social engagers'),make('zip','Target serviceable ZIP codes')]),
-make('metatracking','Tracking & KPIs',[
-make('reach','Reach and impressions'),make('frequency','Frequency'),make('cpm','CPM'),make('views','Video views and ThruPlays'),make('retention','Video retention and completion'),make('engagement','Engagement, shares and profile visits')]),
-make('metabudget','Budget & Duration',[
-make('duration','Initial test: 10–15 days'),make('dailybudget','Planning assumption: $30–$60/day'),make('totalbudget','Test investment: $300–$900'),make('scale','Scale after reviewing performance')])]),
-make('google','Google Ads',[
-make('youtube','YouTube Strategy',[
-make('ugc','UGC development',[
-make('identify','Identify satisfied and repeat customers'),make('request','Request voluntary customer videos'),make('guide','Provide simple video recording guides'),make('incentive','Optional disclosed incentives; no positive-review requirement'),make('consent','Obtain written advertising consent'),make('library','Build monthly UGC video library')]),
-make('ytformats','Video Content Formats',[
-make('shorts','YouTube Shorts'),make('storiesyt','Customer experience stories'),make('transform','Before-and-after transformations'),make('lifestyle','Lifestyle and emotional storytelling'),make('interviews','Customer interview videos')]),
-make('ytads','YouTube Ad Formats',[
-make('instream','Skippable in-stream'),make('shortads','Shorts ads'),make('infeed','In-feed video ads'),make('testimonialsads','Customer testimonial ads')]),
-make('ytcampaign','YouTube Campaign Structure',[
-make('ytawareness','Awareness campaign'),make('ytviews','Video views campaign'),make('ytcreative','UGC creative testing'),make('ytremarket','Video viewer remarketing')]),
-make('ytmeasure','YouTube Tracking',[
-make('ytimpressions','Impressions and reach'),make('ytviewsmetric','Views and view rate'),make('cpv','CPV and CPM'),make('ytcomplete','Video completion and retention')])]),
-make('searchads','Google Search Ads',[
-make('research','Market & Search Research',[
-make('keywordresearch','Local cleaning keyword research'),make('intent','High-intent and problem-based search terms'),make('competitors','Competitor search and positioning research'),make('clusters','Service and location keyword clusters'),make('trends','Search demand and trend monitoring')]),
-make('searchcampaign','Campaign Structure',[
-make('brand','Brand search campaign'),make('nonbrand','Non-brand search campaign'),make('service','Service-specific campaigns'),make('location','Location-based campaigns'),make('landing','Relevant landing pages')]),
-make('searchoptimise','Optimization',[
-make('terms','Search terms review'),make('negative','Negative keyword management'),make('copy','Ad copy and asset testing'),make('share','Search Impression Share monitoring'),make('landingtest','Landing page optimization')]),
-make('searchtracking','Search KPIs',[
-make('impressions','Impressions and clicks'),make('ctr','CTR and CPC'),make('searchshare','Search Impression Share'),make('conversions','Leads and conversions'),make('qualified','Qualified lead quality')])]),
-make('othergoogle','Other Google Inventory',[
-make('display','Display campaigns and remarketing'),make('demandgen','Demand Gen: YouTube, Discover and Gmail'),make('pmax','Performance Max: cross-channel conversion'),make('remarketing','Website visitor remarketing'),make('crossmeasure','Cross-channel conversion measurement')])]),
-make('organic','Organic Social Media',[
-make('organicformats','Content Formats',[
-make('organicreels','Reels: transformations and lifestyle'),make('organicugc','Customer UGC'),make('organiccarousel','Carousel: checklists and tips'),make('stories','Stories: polls, Q&A and BTS'),make('educational','Educational cleaning content')]),
-make('cadence','Publishing Cadence',[
-make('posts','3–5 feed posts / reels per week (initial target)'),make('daily','Regular stories and community activity'),make('repurpose','Repurpose YouTube Shorts'),make('calendar','Monthly content calendar')]),
-make('organicmeasure','Measurement',[
-make('organicreach','Reach and engagement'),make('saves','Shares and saves'),make('profile','Profile visits'),make('organictraffic','Website traffic')])]),
-make('offline','Offline Marketing',[
-make('door','Door hangers in target neighborhoods'),make('events','Local events and sponsorships'),make('refcards','Customer referral cards'),make('partners','Local business partnerships'),make('vehicles','Branded vehicles and uniforms'),make('mail','Direct mail and local offers'),make('qr','QR codes and dedicated landing pages'),make('offtrack','Track QR scans, calls and bookings')]),
-make('email','Email Marketing',[
-make('newsletter','Educational newsletters'),make('seasonal','Seasonal cleaning campaigns'),make('tips','Home care and cleaning tips'),make('lifestyleemail','Lifestyle-led content'),make('videoemail','Transformation and UGC videos'),make('optin','Opt-in subscriber growth'),make('emailmeasure','Delivery, clicks and assisted bookings')]),
-make('awmeasure','Awareness Measurement',[
-make('awreach','Reach and impressions'),make('awfreq','Frequency and CPM'),make('awvideo','Video views and retention'),make('awengage','Engagement and shares'),make('awweb','Website and direct traffic'),make('awbrand','Branded search growth'),make('awlocal','Local audience penetration')])
-]),
-make('co','Consideration',[
-make('seo','SEO Strategy',[
-make('localseo','Local SEO',[
-make('gbp','Google Business Profile optimization'),make('nap','Consistent NAP information'),make('locations','Service-area and location pages'),make('citations','Local citations and directories'),make('localkw','Local keyword optimization')]),
-make('sitecontent','Website Content',[
-make('servicepages','Residential cleaning service pages'),make('deeppages','Deep and recurring cleaning pages'),make('faq','FAQs and pricing information'),make('guides','Cleaning guides and checklists')]),
-make('intentcontent','Search Intent Content',[
-make('howoften','How often should you clean your home?'),make('included','What is included in professional cleaning?'),make('versus','Professional cleaning vs DIY'),make('prepare','How to prepare for a cleaning service'),make('choose','What to look for in a cleaning company')]),
-make('authority','Authority Building',[
-make('pr','Local PR and community features'),make('backlinks','Relevant backlinks'),make('partnersseo','Local partnerships and resources'),make('expert','Expert-led cleaning information')]),
-make('aivisibility','AI Visibility',[
-make('structured','Clear structured service information'),make('answers','Helpful FAQs with direct answers'),make('consistent','Consistent business information'),make('mentions','Relevant authoritative mentions')]),
-make('seomeasure','SEO Measurement',[
-make('organicclicks','Organic clicks and impressions'),make('rankings','Non-brand keyword visibility'),make('localvisibility','Local search visibility'),make('organicleads','Organic leads and conversions'),make('indexed','Indexed pages')])]),
-make('reviews','Review Strategy',[
-make('reviewplatforms','Review Platforms',[
-make('googleprofile','Google Business Profile'),make('facebookreviews','Facebook recommendations'),make('yelp','Yelp where relevant'),make('nextdoor','Nextdoor and local platforms'),make('directories','Relevant home-service directories')]),
-make('reviewgeneration','Review Generation',[
-make('postemail','Post-service email requests'),make('postsms','SMS review invitations'),make('qrreview','QR code thank-you cards'),make('repeatrequest','Follow-up with repeat customers'),make('simple','Make reviewing easy')]),
-make('reviewthemes','Review Content Themes',[
-make('quality','Quality of cleaning'),make('professional','Professionalism and reliability'),make('trust','Trust and comfort'),make('communication','Communication and punctuality'),make('consistency','Consistency of service')]),
-make('reviewmanagement','Review Management',[
-make('positive','Respond to positive reviews'),make('negative','Professionally address negative feedback'),make('insights','Identify recurring concerns'),make('improve','Use feedback to improve operations')]),
-make('reviewmeasure','Review Measurement',[
-make('volume','Review volume and recency'),make('rating','Average rating'),make('response','Response rate'),make('reviewleads','Review-driven leads')])]),
-make('testimonials','Testimonial Video Strategy',[
-make('testimonialformats','Video Formats',[
-make('interview','Customer experience interviews'),make('reaction','Before-and-after reactions'),make('family','Family lifestyle stories'),make('professionalstory','Busy professional stories'),make('longterm','Long-term customer stories'),make('vertical','Short vertical testimonials')]),
-make('storystructure','Storytelling Structure',[
-make('problem','Customer original problem'),make('need','Why professional cleaning was needed'),make('choice','Why they selected TCA'),make('experience','Actual service experience'),make('change','How daily life changed'),make('recommendation','Genuine customer recommendation')]),
-make('distribution','Distribution',[
-make('website','Website testimonial page'),make('youtubevideo','YouTube and Shorts'),make('socialvideo','Instagram and Facebook'),make('paidvideo','Meta and YouTube advertising'),make('landingvideo','Relevant landing pages')]),
-make('testimonialmeasure','Measurement',[
-make('completion','Video completion'),make('videoengagement','Video engagement'),make('pageinteraction','Landing-page interaction'),make('assisted','Assisted conversions')])]),
-make('cochannels','Consideration Channels',[
-make('googleorganic','Google Search and organic results'),make('gbpchannel','Google Business Profile'),make('websitechannel','Website service and location pages'),make('ytchannel','YouTube customer stories'),make('chatgpt','ChatGPT and AI discovery platforms'),make('metaretarget','Meta retargeting and engagement'),make('reviewchannel','Review platforms and directories')]),
-make('comeasure','Consideration Measurement',[
-make('organictraffic','Organic traffic'),make('keywordvisibility','Keyword visibility'),make('gbpinteractions','Google Business Profile interactions'),make('reviewquality','Review volume and quality'),make('testengagement','Testimonial engagement'),make('returnvisitors','Returning website visitors'),make('assistedconv','Assisted conversions')])
-]),
-make('cv','Conversion',[
-make('leads','Lead Generation',[make('googleleads','Google Ads'),make('metaleads','Meta Ads'),make('websiteleads','Website and landing pages')]),
-make('sales','Sales Process',[make('crm','CRM'),make('calltracking','Call tracking'),make('followups','Lead follow-ups')]),
-make('cvmeasure','Measurement',[make('qualifiedleads','Qualified leads'),make('bookingrate','Booking rate'),make('cpbooking','Cost per booking')])]),
-make('re','Retention',[
-make('experience','Customer Experience'),make('plans','Recurring Plans'),make('automation','Email Automation'),make('sms','SMS'),
-make('remeasure','Measurement',[make('repeat','Repeat bookings'),make('clv','Customer lifetime value'),make('churn','Churn')])]),
-make('ad','Advocacy',[
-make('referrals','Referrals'),make('advreviews','Reviews'),make('advtestimonials','Testimonials'),make('community','Community'),
-make('admeasure','Measurement',[make('refleads','Referral leads'),make('revenue','Referred revenue')])])
-]);
-const colors=['#39965c','#e78348','#d6ae27','#9874d4','#d96b9e'],fills=['#ddf1e3','#fce8da','#fff3c6','#ede4fc','#f9e1ed'];
-const expanded=new Set(['root']);let zoom=1,selected='root';
-const svg=document.getElementById('map'),viewport=document.getElementById('viewport'),details=document.getElementById('details');
-function find(n,id){if(n.id===id)return n;for(const c of n.children){const x=find(c,id);if(x)return x}return null}
-function render(){
- let positions=[],edges=[],leaf=0,maxDepth=0;
- function place(n,d,s){maxDepth=Math.max(maxDepth,d);let kids=expanded.has(n.id)?n.children:[];let y;if(kids.length){let ys=kids.map(c=>place(c,d+1,d===0?data.children.indexOf(c):s));y=ys.reduce((a,b)=>a+b,0)/ys.length}else y=65+leaf++*62;positions.push({n,d,s,y});return y}
- place(data,0,-1);const W=Math.max(1050,(maxDepth+1)*255+80),H=Math.max(430,leaf*62+100),map=new Map(positions.map(p=>[p.n.id,p]));
- function link(n,s){if(!expanded.has(n.id))return;for(const c of n.children){let cs=n.id==='root'?n.children.indexOf(c):s,a=map.get(n.id),b=map.get(c.id),col=colors[cs]||'#397cb7';edges.push(`<path class="edge" stroke="${col}" d="M ${a.d*255+205} ${a.y} C ${a.d*255+245} ${a.y}, ${b.d*255-35} ${b.y}, ${b.d*255+20} ${b.y}"/>`);link(c,cs)}}
- link(data,-1);let out=edges.join('');
- for(const p of positions){let x=p.d*255+20,y=p.y-17,co=p.d===0?{c:'#397cb7',f:'#dceafa'}:{c:colors[p.s],f:fills[p.s]},has=p.n.children.length>0,open=expanded.has(p.n.id),label=p.n.label.length>31?p.n.label.slice(0,29)+'…':p.n.label;
- out+=`<g class="node" data-id="${p.n.id}" tabindex="0" role="button" aria-label="${p.n.label}">
- <rect x="${x}" y="${y}" width="185" height="34" rx="7" fill="${co.f}" stroke="${co.c}"/>
- <text x="${x+9}" y="${y+21}">${label.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</text>
- ${has?`<circle cx="${x+171}" cy="${y+17}" r="8" fill="${co.c}"/><text class="mark" x="${x+171}" y="${y+21}" text-anchor="middle">${open?'−':'+'}</text>`:''}
- </g>`}
- svg.setAttribute('width',W*zoom);svg.setAttribute('height',H*zoom);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=out;
- svg.querySelectorAll('.node').forEach(el=>{const act=()=>{let n=find(data,el.dataset.id);selected=n.id;if(n.children.length){expanded.has(n.id)?expanded.delete(n.id):expanded.add(n.id)}render();showDetails(n)};el.addEventListener('click',act);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}})});
+/* ---------------- API CONFIGURATION ---------------- */
+
+const API_URL =
+"https://script.google.com/macros/s/AKfycbxRBvu1J0IW7yil8YFa47d8W9_9BWKMYezWhd4BkYeAqRRyzo-tc2o4UGUDWXtfR32v/exec";
+
+let nodes = [];
+let details = [];
+let selectedId = null;
+let expanded = new Set();
+let zoom = 1;
+let lastUpdated = null;
+
+/* ---------------- JSONP CONNECTION ---------------- */
+
+function loadFromSheet() {
+  return new Promise((resolve, reject) => {
+    const callbackName =
+      "tcaCallback_" + Date.now() + "_" +
+      Math.floor(Math.random() * 100000);
+
+    const script = document.createElement("script");
+    const timeout = setTimeout(() => {
+      cleanup();
+      reject(new Error("API timeout. Please check deployment."));
+    }, 15000);
+
+    function cleanup() {
+      clearTimeout(timeout);
+      delete window[callbackName];
+      script.remove();
+    }
+
+    window[callbackName] = data => {
+      cleanup();
+
+      if (!data || !data.success) {
+        reject(new Error(data?.error || "Invalid API response"));
+        return;
+      }
+
+      resolve(data);
+    };
+
+    script.onerror = () => {
+      cleanup();
+      reject(new Error("Unable to connect to Google Sheets API."));
+    };
+
+    script.src = API_URL +
+      "?callback=" + encodeURIComponent(callbackName) +
+      "&_=" + Date.now();
+
+    document.body.appendChild(script);
+  });
 }
-function showDetails(n){let path=[];function walk(x,p){if(x.id===n.id){path=p.concat(x.label);return true}for(const c of x.children)if(walk(c,p.concat(x.label)))return true;return false}walk(data,[]);
- details.innerHTML=`<h2>${escapeHTML(n.label)}</h2><div class="sub">${path.map(escapeHTML).join(' / ')}</div>${n.description?`<p>${escapeHTML(n.description)}</p>`:''}${n.children.length?`<p><b>${n.children.length} sub-branches</b></p><p class="sub">Click the node on the map to ${expanded.has(n.id)?'collapse':'expand'} its branches.</p>`:'<p class="sub">This is an individual strategy item in the mind map.</p>'}<div>${path.slice(1).map(x=>`<span class="tag">${escapeHTML(x)}</span>`).join('')}</div>`;
- document.getElementById('status').textContent='Selected: '+n.label;
+
+/* ---------------- DATA SYNC ---------------- */
+
+async function syncNow() {
+  const status = document.getElementById("status");
+  const button = document.getElementById("syncButton");
+
+  button.disabled = true;
+  button.textContent = "Syncing...";
+  status.className = "";
+  status.textContent = "Syncing Google Sheets data...";
+
+  try {
+    const data = await loadFromSheet();
+
+    nodes = data.nodes || [];
+    details = data.details || [];
+    lastUpdated = data.updatedAt;
+
+    validateData();
+
+    const ids = new Set(nodes.map(n => String(n["Node ID"])));
+    expanded = new Set(
+      nodes
+        .filter(n => hasChildren(n, ids))
+        .map(n => String(n["Node ID"]))
+    );
+
+    renderMap();
+
+    const time = lastUpdated
+      ? new Date(lastUpdated).toLocaleTimeString()
+      : "Just now";
+
+    status.textContent =
+      "Connected • " + nodes.length +
+      " active nodes • Last synced: " + time;
+
+  } catch (error) {
+    status.className = "error";
+    status.textContent = "Sync failed: " + error.message;
+
+    if (!nodes.length) {
+      document.getElementById("map").innerHTML =
+        '<div class="empty">Unable to load the mind map. Check your Apps Script deployment and API URL.</div>';
+    }
+  } finally {
+    button.disabled = false;
+    button.textContent = "↻ Sync Now";
+  }
 }
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.getElementById('expand').onclick=()=>{function all(n){expanded.add(n.id);n.children.forEach(all)}all(data);render()};
-document.getElementById('collapse').onclick=()=>{expanded.clear();expanded.add('root');render();viewport.scrollTo(0,0)};
-document.getElementById('zoomin').onclick=()=>{zoom=Math.min(1.6,zoom*1.15);render()};
-document.getElementById('zoomout').onclick=()=>{zoom=Math.max(.4,zoom/1.15);render()};
-document.getElementById('reset').onclick=()=>{zoom=1;expanded.clear();expanded.add('root');render();viewport.scrollTo({left:0,top:0,behavior:'smooth'});showDetails(data)};
-render();
+
+/* ---------------- VALIDATION ---------------- */
+
+function validateData() {
+  const ids = new Set();
+
+  nodes.forEach(node => {
+    const id = String(node["Node ID"] || "").trim();
+
+    if (!id) throw new Error("A node is missing its Node ID.");
+    if (ids.has(id)) throw new Error("Duplicate Node ID: " + id);
+
+    ids.add(id);
+  });
+
+  const roots = nodes.filter(n =>
+    String(n["Node Type"]).toLowerCase() === "root" ||
+    !String(n["Parent ID"] || "").trim()
+  );
+
+  if (roots.length !== 1) {
+    throw new Error(
+      "Expected exactly one Root node. Found: " + roots.length
+    );
+  }
+
+  const rootId = String(roots[0]["Node ID"]);
+
+  nodes.forEach(node => {
+    const parentId = String(node["Parent ID"] || "").trim();
+
+    if (String(node["Node ID"]) !== rootId &&
+        parentId && !ids.has(parentId)) {
+      throw new Error(
+        "Parent ID not found for node: " + node["Node Name"]
+      );
+    }
+  });
+
+  // Detect cycles and disconnected nodes.
+  nodes.forEach(node => {
+    let current = node;
+    const visited = new Set();
+
+    while (current) {
+      const id = String(current["Node ID"]);
+
+      if (visited.has(id)) {
+        throw new Error("Circular parent relationship at: " + id);
+      }
+
+      visited.add(id);
+
+      const parentId = String(current["Parent ID"] || "").trim();
+      if (!parentId) break;
+
+      current = nodes.find(n =>
+        String(n["Node ID"]) === parentId
+      );
+
+      if (!current) {
+        throw new Error("Missing parent: " + parentId);
+      }
+    }
+  });
+}
+
+/* ---------------- TREE HELPERS ---------------- */
+
+function getChildren(parentId) {
+  return nodes
+    .filter(n => String(n["Parent ID"] || "") === String(parentId))
+    .sort((a, b) =>
+      (Number(a["Display Order"]) || 0) -
+      (Number(b["Display Order"]) || 0)
+    );
+}
+
+function getRoot() {
+  return nodes.find(n =>
+    String(n["Node Type"]).toLowerCase() === "root" ||
+    !String(n["Parent ID"] || "").trim()
+  );
+}
+
+function hasChildren(node) {
+  return getChildren(node["Node ID"]).length > 0;
+}
+
+/* ---------------- RENDER MAP ---------------- */
+
+function renderMap() {
+  const root = getRoot();
+  const map = document.getElementById("map");
+
+  if (!root) {
+    map.innerHTML = '<div class="empty">Root node not found.</div>';
+    return;
+  }
+
+  map.innerHTML = "";
+
+  const rootList = document.createElement("ul");
+  rootList.appendChild(createNodeElement(root));
+  map.appendChild(rootList);
+
+  applyZoom();
+}
+
+function createNodeElement(node) {
+  const li = document.createElement("li");
+  const id = String(node["Node ID"]);
+  const children = getChildren(id);
+  const isLocked = String(node.Visibility).toLowerCase() === "locked";
+
+  const card = document.createElement("div");
+  card.className = "node" +
+    (selectedId === id ? " selected" : "") +
+    (children.length ? " has-children" : "");
+
+  card.style.setProperty(
+    "--node-color",
+    safeColor(node.Color)
+  );
+
+  const name = document.createElement("div");
+  name.className = "node-name";
+  name.textContent = node["Node Name"] || "Untitled";
+
+  const type = document.createElement("div");
+  type.className = "node-type";
+  type.textContent = node["Node Type"] || "Node";
+
+  card.appendChild(name);
+  card.appendChild(type);
+
+  if (isLocked) {
+    const lock = document.createElement("div");
+    lock.className = "locked";
+    lock.textContent = "🔒 Content locked";
+    card.appendChild(lock);
+  } else if (node.Description) {
+    const desc = document.createElement("div");
+    desc.className = "node-description";
+    desc.textContent = node.Description;
+    card.appendChild(desc);
+  }
+
+  card.addEventListener("click", () => {
+    selectedId = id;
+    renderMap();
+    showDetails(node);
+  });
+
+  li.appendChild(card);
+
+  if (children.length) {
+    const toggle = document.createElement("button");
+    toggle.className = "branch-toggle";
+    toggle.textContent = expanded.has(id) ? "−" : "+";
+    toggle.title = expanded.has(id) ? "Collapse" : "Expand";
+
+    toggle.addEventListener("click", event => {
+      event.stopPropagation();
+
+      if (expanded.has(id)) expanded.delete(id);
+      else expanded.add(id);
+
+      renderMap();
+    });
+
+    li.appendChild(toggle);
+  }
+
+  if (children.length && expanded.has(id)) {
+    const ul = document.createElement("ul");
+
+    children.forEach(child => {
+      ul.appendChild(createNodeElement(child));
+    });
+
+    li.appendChild(ul);
+  }
+
+  return li;
+}
+
+function safeColor(value) {
+  const color = String(value || "#397cb7");
+
+  return /^#[0-9a-fA-F]{6}$/.test(color)
+    ? color
+    : "#397cb7";
+}
+
+/* ---------------- DETAILS DRAWER ---------------- */
+
+function showDetails(node) {
+  const id = String(node["Node ID"]);
+  const locked = String(node.Visibility).toLowerCase() === "locked";
+  const content = document.getElementById("drawerContent");
+
+  content.innerHTML = "";
+
+  const title = document.createElement("h2");
+  title.textContent = node["Node Name"] || "Untitled";
+  content.appendChild(title);
+
+  const type = document.createElement("div");
+  type.style.cssText =
+    "font-size:11px;color:#7a8799;text-transform:uppercase";
+  type.textContent = node["Node Type"] || "Node";
+  content.appendChild(type);
+
+  if (locked) {
+    const message = document.createElement("p");
+    message.textContent =
+      "🔒 This node's content is currently locked.";
+    content.appendChild(message);
+  } else {
+    addSection(content, "Description", node.Description);
+    addSection(content, "Notes", node.Notes);
+
+    const nodeDetails = details
+      .filter(d =>
+        String(d["Node ID"]) === id &&
+        String(d.Visibility).toLowerCase() !== "locked"
+      )
+      .sort((a, b) =>
+        (Number(a["Display Order"]) || 0) -
+        (Number(b["Display Order"]) || 0)
+      );
+
+    if (nodeDetails.length) {
+      const heading = document.createElement("h3");
+      heading.textContent = "Additional Details";
+      content.appendChild(heading);
+
+      nodeDetails.forEach(detail => {
+        const card = document.createElement("div");
+        card.className = "detail-card";
+
+        const label = document.createElement("strong");
+        label.textContent = detail["Detail Type"] || "Detail";
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = detail.Content || "";
+
+        card.appendChild(label);
+        card.appendChild(paragraph);
+        content.appendChild(card);
+      });
+    }
+  }
+
+  document.getElementById("backdrop").classList.add("open");
+  document.getElementById("drawer").classList.add("open");
+}
+
+function addSection(container, headingText, value) {
+  if (!value) return;
+
+  const heading = document.createElement("h3");
+  heading.textContent = headingText;
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = value;
+
+  container.appendChild(heading);
+  container.appendChild(paragraph);
+}
+
+function closeDrawer() {
+  document.getElementById("backdrop").classList.remove("open");
+  document.getElementById("drawer").classList.remove("open");
+}
+
+/* ---------------- SEARCH ---------------- */
+
+document.getElementById("search").addEventListener("input", event => {
+  const query = event.target.value.trim().toLowerCase();
+
+  if (!query) {
+    renderMap();
+    return;
+  }
+
+  const match = nodes.find(n =>
+    String(n["Node Name"] || "").toLowerCase().includes(query)
+  );
+
+  if (match) {
+    // Expand every ancestor so the matching node becomes visible.
+    let current = match;
+
+    while (current) {
+      const parentId = String(current["Parent ID"] || "");
+      if (!parentId) break;
+
+      expanded.add(parentId);
+
+      current = nodes.find(n =>
+        String(n["Node ID"]) === parentId
+      );
+    }
+
+    selectedId = String(match["Node ID"]);
+    renderMap();
+    showDetails(match);
+  }
+});
+
+/* ---------------- ZOOM / CONTROLS ---------------- */
+
+function applyZoom() {
+  document.getElementById("mapViewport").style.transform =
+    "scale(" + zoom + ")";
+}
+
+function zoomIn() {
+  zoom = Math.min(zoom + 0.1, 1.8);
+  applyZoom();
+}
+
+function zoomOut() {
+  zoom = Math.max(zoom - 0.1, 0.4);
+  applyZoom();
+}
+
+function resetZoom() {
+  zoom = 1;
+  applyZoom();
+}
+
+function expandAll() {
+  nodes.forEach(n => expanded.add(String(n["Node ID"])));
+  renderMap();
+}
+
+function collapseAll() {
+  expanded.clear();
+
+  const root = getRoot();
+  if (root) expanded.add(String(root["Node ID"]));
+
+  renderMap();
+}
+
+/* ---------------- AUTO SYNC ---------------- */
+
+syncNow();
+setInterval(syncNow, 60000);
+
 </script>
 </body>
 </html>
